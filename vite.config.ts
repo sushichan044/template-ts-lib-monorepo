@@ -49,15 +49,6 @@ export default defineConfig({
       "typescript/no-unnecessary-type-assertion": "error",
       "typescript/no-unnecessary-type-conversion": "error",
       "typescript/non-nullable-type-assertion-style": "error",
-      "typescript/only-throw-error": [
-        "error",
-        {
-          allow: [
-            { from: "lib", name: "Response" },
-            { from: "package", name: "DataWithResponseInit", package: "react-router" },
-          ],
-        },
-      ],
       "typescript/prefer-readonly-parameter-types": "off",
 
       "unicorn/custom-error-definition": "error",
