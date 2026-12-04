@@ -14,6 +14,7 @@ export default defineConfig({
       correctness: "error",
       nursery: "error",
       perf: "error",
+      pedantic: "error",
     },
     env: {
       node: true,
