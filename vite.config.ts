@@ -38,29 +38,35 @@ export default defineConfig({
       "vitest",
     ],
     rules: {
-      "import/consistent-type-specifier-style": "error",
+      eqeqeq: ["error", "always", { null: "ignore" }],
+      "max-lines-per-function": "off",
+      "no-inline-comments": "off",
 
       "typescript/array-type": ["error", { default: "array-simple" }],
-      "typescript/ban-ts-comment": "error",
       "typescript/consistent-type-assertions": "error",
       "typescript/consistent-type-imports": "error",
-      "typescript/no-misused-promises": "error",
       "typescript/no-explicit-any": "error",
       "typescript/no-unnecessary-type-assertion": "error",
       "typescript/no-unnecessary-type-conversion": "error",
-      "typescript/no-unsafe-call": "error",
       "typescript/non-nullable-type-assertion-style": "error",
-      "typescript/switch-exhaustiveness-check": "error",
-      "typescript/no-confusing-void-expression": "error",
-
-      "node/no-path-concat": "error",
+      "typescript/only-throw-error": [
+        "error",
+        {
+          allow: [
+            { from: "lib", name: "Response" },
+            { from: "package", name: "DataWithResponseInit", package: "react-router" },
+          ],
+        },
+      ],
+      "typescript/prefer-readonly-parameter-types": "off",
 
       "unicorn/custom-error-definition": "error",
       "unicorn/switch-case-braces": "error",
-      "unicorn/prefer-date-now": "error",
-      "unicorn/consistent-assert": "error",
 
-      "oxc/branches-sharing-code": "error",
+      "import/consistent-type-specifier-style": "error",
+      "import/max-dependencies": "off",
+
+      "node/no-path-concat": "error",
 
       "vite-plus/prefer-vite-plus-imports": "error",
     },
