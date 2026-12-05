@@ -25,21 +25,18 @@ jobs:
   publish:
     if: github.repository == 'sushichan044/template-ts-lib-monorepo' && (github.ref == 'refs/heads/main' || contains(github.event.pull_request.labels.*.name, 'cr-tracked'))
     name: Publish to pkg-pr-new (Publish Preview Package)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04-arm
     timeout-minutes: 10
     permissions:
       contents: read
       pull-requests: write
     steps:
-      - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - uses: ./.github/actions/setup-env
 
-      - name: Build
-        run: vp run build
+      - run: vp run build
 
-      - name: Publish
-        run: vp run pkg-pr-new './packages/*'
+      - run: vp run pkg-pr-new './packages/*'
