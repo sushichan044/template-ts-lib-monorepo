@@ -15,12 +15,12 @@ Prototype of a [Bingo](https://create.bingo) template that replaces `template-ts
 
 ```bash
 # New project
-node dist/index.mjs --mode setup --offline
+node dist/index.mjs --mode setup
 
 # Existing project that has this package installed
 vp create @sushichan044/create-ts-lib --transition
 ```
 
-Without `--offline`, Bingo's setup mode creates a repository on GitHub.
+Add `--remote` to also create the repository on GitHub.
 
 `vite.config.ts` is a starter file, because it cannot be merged. Shared settings reach existing projects through `@sushichan044/vite-config`.
