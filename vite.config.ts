@@ -2,13 +2,20 @@ import { defineConfig } from "vite-plus";
 
 export default defineConfig({
   fmt: {
-    ignorePatterns: ["pnpm-lock.yaml", "CHANGELOG.md"],
+    ignorePatterns: [
+      "pnpm-lock.yaml",
+      "CHANGELOG.md",
+      // The Markdown formatter rewrites placeholders such as `__NAME__`.
+      "packages/create-ts-lib/templates/**",
+    ],
     jsdoc: {
       commentLineStrategy: "multiline",
     },
     sortImports: true,
   },
   lint: {
+    // Checked in the projects they generate, where their dependencies resolve.
+    ignorePatterns: ["packages/create-ts-lib/templates/**"],
     jsPlugins: ["vite-plus/oxlint-plugin"],
     categories: {
       correctness: "error",
@@ -80,6 +87,12 @@ export default defineConfig({
         test: {
           name: "example",
           include: ["packages/example/**/*.test.{js,mjs,cjs,ts,mts,cts,jsx,tsx}"],
+        },
+      },
+      {
+        test: {
+          name: "create-ts-lib",
+          include: ["packages/create-ts-lib/**/*.test.{js,mjs,cjs,ts,mts,cts,jsx,tsx}"],
         },
       },
     ],

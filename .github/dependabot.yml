@@ -2,7 +2,10 @@ version: 2
 
 updates:
   - package-ecosystem: npm
-    directory: /
+    directories:
+      - /
+      - /packages/create-ts-lib/templates/monorepo/owned
+      - /packages/create-ts-lib/templates/polyrepo/owned
     schedule:
       interval: daily
     cooldown:
@@ -17,7 +20,13 @@ updates:
           - patch
 
   - package-ecosystem: github-actions
-    directory: /
+    directories:
+      - /
+      - /.github/actions/setup-env
+      - /packages/create-ts-lib/templates/shared/owned/.github/actions/setup-env
+      - /packages/create-ts-lib/templates/shared/owned/.github/workflows
+      - /packages/create-ts-lib/templates/monorepo/owned/.github/workflows
+      - /packages/create-ts-lib/templates/polyrepo/owned/.github/workflows
     schedule:
       interval: daily
     cooldown:
